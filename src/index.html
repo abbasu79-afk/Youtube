@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ভিডিওহাব - আপনার ভিডিও স্ট্রিমিং প্ল্যাটফর্ম</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <i class="fas fa-play-circle"></i>
+          <span>ভিডিওহাব</span>
+        </div>
+
+        <div class="nav-search">
+          <input type="text" placeholder="ভিডিও খুঁজুন..." id="searchInput" />
+          <button class="search-btn">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+
+        <div class="nav-actions">
+          <button class="nav-btn upload-btn" onclick="showUploadModal()">
+            <i class="fas fa-upload"></i>
+            আপলোড
+          </button>
+          <button class="nav-btn" onclick="toggleAuthModal()">
+            <i class="fas fa-user"></i>
+            লগইন
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            আপনার <span class="text-gradient">ক্রিয়েটিভিটি</span> হয়ে উঠুক<br />
+            <span class="text-gradient">আয়ের উৎস</span>
+          </h1>
+          <p class="hero-description">
+            ভিডিও আপলোড করুন, দর্শকদের সাথে কানেক্ট করুন এবং মাসিক আয় তৈরি
+            করুন। বাংলাদেশের সবচেয়ে ব্যবহারবান্ধব ভিডিও প্ল্যাটফর্ম।
+          </p>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number">১০,০০০+</div>
+              <div class="stat-label">সক্রিয় ক্রিয়েটর</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">৫০M+</div>
+              <div class="stat-label">মাসিক ভিউ</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">৳৫M+</div>
+              <div class="stat-label">মাসিক আয়</div>
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="showUploadModal()">
+              <i class="fas fa-upload"></i>
+              ভিডিও আপলোড শুরু করুন
+            </button>
+            <button class="btn btn-secondary" onclick="scrollToVideos()">
+              <i class="fas fa-play"></i>
+              ভিডিও দেখুন
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="video-showcase">
+            <div class="video-card featured">
+              <div class="thumbnail">
+                <img
+                  src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400"
+                  alt="Featured Video"
+                />
+                <div class="duration">১০:৩০</div>
+              </div>
+              <div class="video-info">
+                <h4>কিভাবে ভিডিও দিয়ে আয় করবেন</h4>
+                <p>আয়ের সম্পূর্ণ গাইড</p>
+                <div class="video-stats">
+                  <span><i class="fas fa-eye"></i> ৫০,০০০</span>
+                  <span><i class="fas fa-heart"></i> ২,৫০০</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Videos -->
+    <section class="trending-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">ট্রেন্ডিং ভিডিওস</h2>
+          <div class="section-controls">
+            <button class="filter-btn active" data-category="all">সব</button>
+            <button class="filter-btn" data-category="music">সঙ্গীত</button>
+            <button class="filter-btn" data-category="gaming">গেমিং</button>
+            <button class="filter-btn" data-category="education">
+              শিক্ষামূলক
+            </button>
+          </div>
+        </div>
+
+        <div class="videos-grid" id="videosGrid">
+          <!-- Videos will be loaded here -->
+        </div>
+
+        <div class="load-more">
+          <button class="btn btn-outline" id="loadMoreBtn">
+            আরও ভিডিও দেখুন
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">কিভাবে কাজ করে</h2>
+          <p class="section-subtitle">
+            ৩টি সহজ ধাপে শুরু করুন আপনার আয়ের যাত্রা
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">১</div>
+            <div class="step-icon">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <h3>অ্যাকাউন্ট তৈরি করুন</h3>
+            <p>নিবন্ধন করুন এবং আপনার চ্যানেল সেটআপ করুন</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">২</div>
+            <div class="step-icon">
+              <i class="fas fa-upload"></i>
+            </div>
+            <h3>ভিডিও আপলোড করুন</h3>
+            <p>আপনার ক্রিয়েটিভ ভিডিওস আপলোড করুন</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">৩</div>
+            <div class="step-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <h3>আয় করুন</h3>
+            <p>ভিউ এবং এনগেজমেন্ট থেকে আয় করুন</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Earnings Calculator -->
+    <section class="calculator-section">
+      <div class="container">
+        <div class="calculator-card">
+          <h2>আয় ক্যালকুলেটর</h2>
+          <p>আনুমানিক মাসিক আয় হিসাব করুন</p>
+
+          <div class="calculator-inputs">
+            <div class="input-group">
+              <label>দৈনিক ভিউ</label>
+              <input
+                type="range"
+                id="dailyViews"
+                min="100"
+                max="100000"
+                value="1000"
+              />
+              <span id="viewsValue">১,০০০</span>
+            </div>
+            <div class="input-group">
+              <label>CPM রেট (প্রতি ১০০০ ভিউ)</label>
+              <input
+                type="range"
+                id="cpmRate"
+                min="0.5"
+                max="10"
+                step="0.1"
+                value="2"
+              />
+              <span id="cpmValue">৳২</span>
+            </div>
+          </div>
+
+          <div class="calculator-result">
+            <h3>আনুমানিক মাসিক আয়:</h3>
+            <div class="earnings-amount" id="earningsAmount">৳৬০,০০০</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>লগইন বা রেজিস্টার</h3>
+          <button class="close-btn" onclick="toggleAuthModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="authForm">
+            <div class="form-group">
+              <label>ইউজারনেম</label>
+              <input type="text" id="username" required />
+            </div>
+            <div class="form-group">
+              <label>ইমেইল</label>
+              <input type="email" id="email" required />
+            </div>
+            <div class="form-group">
+              <label>পাসওয়ার্ড</label>
+              <input type="password" id="password" required />
+            </div>
+            <div class="form-group">
+              <label>চ্যানেল নাম</label>
+              <input type="text" id="channelName" required />
+            </div>
+            <button type="submit" class="btn btn-primary">রেজিস্টার</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+      <div class="modal-content large">
+        <div class="modal-header">
+          <h3>ভিডিও আপলোড</h3>
+          <button class="close-btn" onclick="showUploadModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="uploadForm">
+            <div class="upload-area" id="uploadArea">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <h4>ভিডিও ফাইল ড্রপ করুন</h4>
+              <p>বা ক্লিক করে সিলেক্ট করুন</p>
+              <input type="file" id="videoFile" accept="video/*" hidden />
+              <button
+                type="button"
+                class="btn btn-outline"
+                onclick="document.getElementById('videoFile').click()"
+              >
+                ফাইল সিলেক্ট করুন
+              </button>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>ভিডিও টাইটেল</label>
+                <input type="text" id="videoTitle" required />
+              </div>
+              <div class="form-group">
+                <label>বর্ণনা</label>
+                <textarea id="videoDescription" rows="4" required></textarea>
+              </div>
+              <div class="form-group">
+                <label>ক্যাটাগরি</label>
+                <select id="videoCategory" required>
+                  <option value="">সিলেক্ট করুন</option>
+                  <option value="music">সঙ্গীত</option>
+                  <option value="gaming">গেমিং</option>
+                  <option value="education">শিক্ষামূলক</option>
+                  <option value="entertainment">বিনোদন</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>ট্যাগস (কমা দ্বারা আলাদা করুন)</label>
+                <input type="text" id="videoTags" />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="showUploadModal()"
+              >
+                বাতিল
+              </button>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-upload"></i>
+                আপলোড করুন
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <div class="footer-logo">
+              <i class="fas fa-play-circle"></i>
+              ভিডিওহাব
+            </div>
+            <p>বাংলাদেশের সবচেয়ে নির্ভরযোগ্য ভিডিও প্ল্যাটফর্ম</p>
+          </div>
+          <div class="footer-section">
+            <h4>লিংক</h4>
+            <a href="#">হোম</a>
+            <a href="#">ট্রেন্ডিং</a>
+            <a href="#">ক্রিয়েটর হাব</a>
+            <a href="#">সাপোর্ট</a>
+          </div>
+          <div class="footer-section">
+            <h4>সাপোর্ট</h4>
+            <a href="#">সাহায্য</a>
+            <a href="#">কপিরাইট</a>
+            <a href="#">প্রাইভেসি পলিসি</a>
+          </div>
+          <div class="footer-section">
+            <h4>যোগাযোগ</h4>
+            <p>Email: support@videohub.com</p>
+            <p>Phone: +৮৮০ ১৬XX-XXXXXX</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; ২০২৪ ভিডিওহাব। সকল অধিকার সংরক্ষিত।</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
